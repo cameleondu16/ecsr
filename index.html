@@ -13,10 +13,22 @@
 <style>
   body { margin: 0; background: #020617; }
   html { scroll-behavior: smooth; }
+  #root { min-height: 100vh; }
+  .splash { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; color: #e2e8f0; font-family: system-ui, sans-serif; text-align: center; padding: 24px; }
+  .spinner { width: 44px; height: 44px; margin-bottom: 18px; border: 4px solid #334155; border-top-color: #8b5cf6; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #jserr { display: none; position: fixed; inset: 0; z-index: 9999; background: #020617; color: #fecaca; font-family: monospace; font-size: 12px; padding: 20px; overflow: auto; white-space: pre-wrap; }
 </style>
 </head>
 <body>
-<div id="root"></div>
+<div id="jserr"></div>
+<div id="root"><div class="splash"><div class="spinner"></div><div style="font-size:18px;font-weight:600">Mémo Permis</div><div style="font-size:13px;color:#94a3b8;margin-top:6px">Chargement… ça peut prendre 10 à 20 secondes</div></div></div>
+<script>
+  window.addEventListener("error", function (e) {
+    var el = document.getElementById("jserr");
+    if (el) { el.style.display = "block"; el.textContent = "Erreur JavaScript : " + (e.message || e.type) + "\n\nSi rien ne s'affiche, recharge la page ou réessaie en Wi-Fi."; }
+  });
+</script>
 <script type="text/babel" data-presets="react">
 
 
@@ -486,6 +498,7 @@ const SKILLS1 = [
         ],
       },
     ],
+
     conseils: "Le secret : tout au patinage, le plus lentement possible. Et après la manoeuvre, tu contrôles derrière pour vérifier que tu ne gênes personne.",
     exos: [
       "Roule le plus lentement possible, uniquement au patinage d'embrayage",
@@ -498,7 +511,6 @@ const SKILLS1 = [
 
 const SKILLS2 = [
   {
-
     id: "A",
     titre: "Rechercher la signalisation et les indices utiles",
     icone: "🚸",
@@ -987,6 +999,7 @@ const SKILLS3 = [
       {
         h: "Le virage : APRÈS",
         items: [
+
           "Reprise de l'allure seulement quand le véhicule est totalement sorti, après contrôle arrière",
         ],
       },
@@ -999,7 +1012,6 @@ const SKILLS3 = [
         ],
       },
     ],
-
     conseils: "Le trio magique du virage : tu ralentis AVANT, tu roules PENDANT sans y toucher, tu accélères APRÈS en être sorti.",
     exos: [
       "Descente longue : rétrograde et lève le pied du frein, regarde la vitesse se stabiliser",
@@ -1488,6 +1500,7 @@ const SKILLS4 = [
       {
         h: "Les gestes qui rapportent",
         items: [
+
           "Anticiper plutôt que freiner : chaque freinage, c'est de l'énergie balancée par la fenêtre",
           "Rapports montés tôt (vers 1500 tr/min), allure constante",
           "10 km/h de moins sur autoroute = vraie économie pour 5 minutes de plus",
@@ -1500,7 +1513,6 @@ const SKILLS4 = [
           "ÉCO-nomique ET éCO-logique : moins de carburant = moins de pollution, moins de dépense — et n'oublie pas le bruit",
           "La gestion mécanique : ni sur-régime, ni sous-régime — tu adaptes ton rapport au bruit du moteur et au compteur",
           "La gestion du ralenti : en marche arrière, 1re, 2e, tu gères ta vitesse pour arriver jamais trop vite → freinage sans caler",
-
           "L'anticipation : la conduite est réflexive, tu prends en compte les particularités des autres... et toi aussi, tu es piéton et cycliste",
         ],
       },
@@ -1989,6 +2001,7 @@ function Illustration({ id, color }) {
     <text x="35" y="173" fontSize="11" fill="#94a3b8">Compte : « un-e-vingt-et-un, deux-e-vingt-et-un »</text>
   </g>);
 
+
   if (id === "2D") return wrap(<g>
     <text x="200" y="22" textAnchor="middle" fill="#94a3b8" fontSize="13">Pas de panneau = priorité à droite</text>
     <path d="M20 40 h120 M260 40 h120 M20 175 h360 M140 40 v50 M260 40 v50 M140 90 h120" stroke="#334155" strokeWidth="2" fill="none" />
@@ -2001,7 +2014,6 @@ function Illustration({ id, color }) {
       <text x="155" y="70" fill="#22c55e">tu arrives ici</text>
       <text x="290" y="70">⚠ priorité</text>
       <text x="290" y="85">à droite</text>
-
       <text x="30" y="110" fontSize="10" fill="#94a3b8">STOP : arrêt TOTAL</text>
       <text x="30" y="125" fontSize="10" fill="#94a3b8">Cédez : tu passes si libre</text>
       <text x="30" y="140" fontSize="10" fill="#94a3b8">Feux : vert ≠ priorité absolue</text>
@@ -2490,6 +2502,7 @@ function App() {
         <Quiz questions={quizFor(s)} couleur={s.couleur} onExit={() => setModeQuiz(false)} />
       </div>
     );
+
   }
 
   if (selection) {
@@ -2502,7 +2515,6 @@ function App() {
             className="mb-4 text-sm px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300"
           >
             ← Retour aux sous-compétences
-
           </button>
 
           <div className="rounded-2xl p-5 mb-4" style={{ background: s.couleur + "1a", border: "1px solid " + s.couleur + "55" }}>
